@@ -19,7 +19,6 @@ def get_db_connection():
 
 def ler_arquivo_sql(caminho):
     """Função utilitária para ler o bloco PL/SQL do arquivo externo."""
-    # O encoding='utf-8' garante que caracteres especiais não quebrem a leitura
     with open(caminho, 'r', encoding='utf-8') as file:
         return file.read()
 
@@ -35,8 +34,6 @@ def index():
         ativos = cursor.fetchall()
         
         mensagem = request.args.get('mensagem')
-        
-        # O Flask automaticamente busca o index.html dentro da pasta /templates
         return render_template('index.html', ativos=ativos, mensagem=mensagem)
     except oracledb.Error as e:
         return f"Erro ao buscar ativos: {e}", 500
@@ -54,11 +51,9 @@ def processar_evento():
 
     try:
         cursor = conn.cursor()
-        
-        # Lê o conteúdo do arquivo .sql dinamicamente
+
         plsql_block = ler_arquivo_sql('sql/processar_evento.sql')
-        
-        # Executa o bloco passando as bind variables
+
         cursor.execute(plsql_block, evento=evento, setor=setor)
         
         mensagem_sucesso = f"Ordem processada! Evento '{evento}' aplicado em '{setor}'."
