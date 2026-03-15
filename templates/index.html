@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Painel - Kepler-186f</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🌌 Mercado Interestelar</h1>
+        
+        {% if mensagem %}
+        <div class="alert">{{ mensagem }}</div>
+        {% endif %}
+
+        <h2>Ativos em Circulação</h2>
+        <table>
+            <tr>
+                <th>ID</th><th>Nome do Ativo</th><th>Setor</th><th>Preço Base (Cr$)</th><th>Estoque</th>
+            </tr>
+            {% for ativo in ativos %}
+            <tr>
+                <td>{{ ativo[0] }}</td><td>{{ ativo[1] }}</td><td>{{ ativo[2] }}</td>
+                <td>{{ "%.2f"|format(ativo[3]) }}</td><td>{{ ativo[4] }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <h2>⚠️ Painel do Governador: Anomalias</h2>
+        <form action="/processar" method="POST">
+            <label>Tipo de Evento:</label>
+            <select name="evento">
+                <option value="TEMPESTADE_RADIACAO">Tempestade de Radiação (Preços +30%)</option>
+                <option value="DESCOBERTA_MINA">Descoberta de Nova Mina (Preços -20%)</option>
+            </select>
+            
+            <label>Setor Afetado:</label>
+            <select name="setor">
+                <option value="MINERAL">Mineral</option>
+                <option value="COMBUSTIVEL">Combustível</option>
+                <option value="DADOS">Dados</option>
+            </select>
+            
+            <button type="submit">Executar Procedimento PL/SQL no Núcleo</button>
+        </form>
+    </div>
+</body>
+</html>
